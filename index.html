@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madame Celeste | Professional Tarot Card Reader & Spiritual Guide</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover clarity, purpose, and cosmic alignment. Experience interactive virtual tarot readings, daily card draws, and custom alignments with Madame Celeste.">
+  <meta name="keywords" content="tarot, tarot reading, horoscope, zodiac calculator, spiritual guidance, virtual tarot reading, madame celeste">
+  <meta name="author" content="Madame Celeste">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Starry Background Canvas -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Header & Navigation -->
+  <header id="main-header">
+    <div class="container">
+      <a href="#hero" class="logo" id="header-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2-6.3-4.8-6.3 4.8 2.3-7.2-6-4.6h7.6L12 2z"/>
+        </svg>
+        Madame <span>Celeste</span>
+      </a>
+      <nav id="nav-menu">
+        <ul>
+          <li><a href="#hero" class="nav-link active" id="nav-link-home">Home</a></li>
+          <li><a href="#daily-reading" class="nav-link" id="nav-link-daily">Daily Card</a></li>
+          <li><a href="#virtual-reading" class="nav-link" id="nav-link-readings">Readings</a></li>
+          <li><a href="#services" class="nav-link" id="nav-link-services">Services</a></li>
+          <li><a href="#about" class="nav-link" id="nav-link-about">About</a></li>
+          <li><a href="#zodiac-path" class="nav-link" id="nav-link-zodiac">Life Path</a></li>
+          <li><a href="#booking" class="nav-link" id="nav-link-booking">Bookings</a></li>
+          <li><a href="#" class="nav-link portal-btn" id="nav-link-portal">Portal Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-deco-ring" id="deco-ring"></div>
+    <div class="hero-content">
+      <span class="hero-subtitle" id="hero-subtitle">Celestial Wisdom & Clarity</span>
+      <h1 class="hero-title" id="hero-main-title">Align Your Path with the <span>Cosmic Order</span></h1>
+      <p class="hero-desc" id="hero-description">Unlock the ancient mysteries of the Tarot to discover profound insights, hidden potentials, and intuitive guidance for your life's journey.</p>
+      <div class="hero-ctas" id="hero-buttons">
+        <a href="#virtual-reading" class="btn-primary" id="hero-cta-draw">Draw Your Cards</a>
+        <a href="#booking" class="btn-secondary" id="hero-cta-book">Book Private Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Card Section -->
+  <section id="daily-reading">
+    <div class="container">
+      <h2 id="section-daily-title">Card of the Day</h2>
+      <div class="daily-grid">
+        <div class="daily-intro" id="daily-intro-content">
+          <h3>Your Daily Oracle Guidance</h3>
+          <p>Begin your morning by aligning with the universe. Focus your thoughts, breathe deeply, and draw a single card to reveal the themes, challenges, and energies that will guide your day.</p>
+          <button class="btn-primary" id="daily-pull-btn">Draw Daily Card</button>
+        </div>
+        <div class="card-stage" id="daily-card-stage">
+          <div class="tarot-card-outer flip-card" id="daily-card-outer">
+            <div class="tarot-card-inner" id="daily-card-inner">
+              <!-- Card Back (Shown initially) -->
+              <div class="card-back" id="daily-card-back-side">
+                <div class="card-inner-frame">
+                  <svg viewBox="0 0 100 150">
+                    <rect x="2" y="2" width="96" height="146" fill="none" stroke="#d4af37" stroke-width="0.5" rx="3"/>
+                    <circle cx="50" cy="75" r="15" fill="none" stroke="#d4af37" stroke-width="0.75"/>
+                    <circle cx="50" cy="75" r="8" fill="none" stroke="#d4af37" stroke-dasharray="1 1"/>
+                    <path d="M 50 15 L 50 135 M 10 75 L 90 75 M 20 45 L 80 105 M 20 105 L 80 45" stroke="#d4af37" stroke-width="0.25" stroke-opacity="0.5"/>
+                  </svg>
+                </div>
+              </div>
+              <!-- Card Front (Populated dynamically) -->
+              <div class="card-front" id="daily-card-front-side">
+                <!-- Dynamically Inserted Front Face -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="daily-result-pane glass-panel glow-gold" id="daily-result">
+          <!-- Card details shown here after flip -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Readings Section (Three-Card Spread) -->
+  <section id="virtual-reading">
+    <div class="container">
+      <h2 id="section-virtual-title">Three-Card Spread</h2>
+      <p class="reading-desc" id="reading-intro">Formulate a specific question in your mind, then initialize the deck. Draw three cards to uncover the Past, Present, and Future forces influencing your situation.</p>
+      
+      <div class="reading-interface">
+        <button class="btn-primary" id="start-spread-btn">Initialize Mystic Deck</button>
+        
+        <!-- Shuffling Deck Fan -->
+        <div class="deck-fan-container" id="spread-deck">
+          <!-- Interactive cards will fan out here -->
+        </div>
+
+        <!-- 3 Placeholders (Past, Present, Future) -->
+        <div class="spread-slots-container" id="spread-slots">
+          <div class="spread-slot" id="slot-past">
+            <span class="slot-label">Past</span>
+            <div class="spread-placeholder" data-position="Past" id="ph-past">
+              <span class="ph-label">Initialize Deck</span>
+            </div>
+          </div>
+          <div class="spread-slot" id="slot-present">
+            <span class="slot-label">Present</span>
+            <div class="spread-placeholder" data-position="Present" id="ph-present">
+              <span class="ph-label">Initialize Deck</span>
+            </div>
+          </div>
+          <div class="spread-slot" id="slot-future">
+            <span class="slot-label">Future</span>
+            <div class="spread-placeholder" data-position="Future" id="ph-future">
+              <span class="ph-label">Initialize Deck</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive readings result -->
+        <div class="spread-results-pane" id="spread-results">
+          <!-- Dynamic card reviews appear here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <h2 id="section-services-title">Sacred Alignments</h2>
+      <div class="services-grid" id="services-cards-grid">
+        
+        <!-- Service 1 -->
+        <div class="service-card glass-panel" id="service-card-alignment">
+          <div class="service-icon-wrap">✧</div>
+          <h3>Cosmic Alignment</h3>
+          <div class="service-price">$75</div>
+          <p class="service-desc">A deep, 45-minute comprehensive reading focusing on your overall life flow, energetic blocks, and upcoming spiritual milestones.</p>
+          <a href="#booking" class="btn-secondary">Book Reading</a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card glass-panel glow-gold" id="service-card-love">
+          <div class="service-icon-wrap">♥</div>
+          <h3>Love & Connections</h3>
+          <div class="service-price">$90</div>
+          <p class="service-desc">A specialized spread targeting relationships, soul contracts, compatibility, and clearing emotional channels to invite romance.</p>
+          <a href="#booking" class="btn-primary">Book Reading</a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card glass-panel" id="service-card-career">
+          <div class="service-icon-wrap">☤</div>
+          <h3>Career & Abundance</h3>
+          <div class="service-price">$80</div>
+          <p class="service-desc">Align your professional path. We explore blockages, hidden growth avenues, transition points, and wealth manifest potentials.</p>
+          <a href="#booking" class="btn-secondary">Book Reading</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 id="section-about-title">The Spiritual Guide</h2>
+      <div class="about-grid">
+        <div class="about-portrait-frame" id="portrait-frame">
+          <div class="portrait-inner">
+            <img src="assets/reader-portrait.png" alt="Madame Celeste Portrait" class="portrait-img" id="reader-portrait-img">
+          </div>
+        </div>
+        <div class="about-content" id="about-intro-text">
+          <h3>Madame Celeste</h3>
+          <p>Welcome to this sacred space. I am a third-generation intuitive, tarot card reader, and evolutionary astrologer. For over a decade, I have dedicated myself to bridging the physical and celestial realms, helping seekers navigate transitions, find deep clarity, and manifest alignment.</p>
+          <p>My readings do not predict static futures. Rather, they serve as a dynamic spiritual mirror, highlighting your free will, energetic potentials, and the universal patterns shaping your life. Together, we will translate the universe's symbols into concrete guidance.</p>
+          
+          <div class="about-credentials" id="about-creds-list">
+            <div class="cred-item">
+              <span class="cred-icon">★</span>
+              <span class="cred-text">10+ Years Experience</span>
+            </div>
+            <div class="cred-item">
+              <span class="cred-icon">★</span>
+              <span class="cred-text">5,000+ Readings Done</span>
+            </div>
+            <div class="cred-item">
+              <span class="cred-icon">★</span>
+              <span class="cred-text">Certified Astrologer</span>
+            </div>
+            <div class="cred-item">
+              <span class="cred-icon">★</span>
+              <span class="cred-text">Master Tarot Instructor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zodiac / Life Path Section -->
+  <section id="zodiac-path">
+    <div class="container">
+      <h2 id="section-zodiac-title">Tarot Life Path</h2>
+      <div class="zodiac-grid">
+        <div class="zodiac-calculator glass-panel glow-purple" id="birth-card-calc-box">
+          <div class="calculator-intro">
+            <h3>Find Your Tarot Birth Card</h3>
+            <p>Every person is aligned with a specific card from the Major Arcana based on their date of birth. Enter your birthdate to calculate your Life Path Number and reveal your signature Tarot card and core spiritual strengths.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="birthdate">Enter Birth Date</label>
+            <div class="date-input-wrap">
+              <input type="date" id="birthdate" name="birthdate">
+            </div>
+          </div>
+          <button class="btn-primary" id="calc-btn">Calculate Birth Card</button>
+        </div>
+        <div class="zodiac-result-pane glass-panel glow-gold" id="zodiac-result">
+          <!-- Dynamic birth card results appear here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="container">
+      <h2 id="section-faq-title">Celestial FAQ</h2>
+      <div class="faq-accordion-wrap" id="faq-accordion">
+        <div class="faq-item glass-panel" id="faq-item-1">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>How should I prepare for my Tarot reading?</span>
+            <span class="faq-icon">✦</span>
+          </button>
+          <div class="faq-content">
+            <p>To prepare, find a quiet space free of distractions. Take a few deep breaths to center your energy, and formulate a clear, open-ended question. Avoid yes/no inquiries, and instead ask questions starting with "How," "What," or "Why" to allow the cards to offer deeper path guidance.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item glass-panel" id="faq-item-2">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Are virtual card readings as accurate as in-person ones?</span>
+            <span class="faq-icon">✦</span>
+          </button>
+          <div class="faq-content">
+            <p>Absolutely. In Tarot, time and physical distance are illusions. The cards serve as tools to mirror the collective unconscious and your current energetic frequency. When you interact with the digital interface, your intention guides the sync cycle, drawing the exact cards you need to see.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel" id="faq-item-3">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Can I reschedule my session?</span>
+            <span class="faq-icon">✦</span>
+          </button>
+          <div class="faq-content">
+            <p>Yes, we understand that energy shifts and schedules change. You can reschedule your private reading up to 24 hours before your session using the client portal or by emailing readings@madameceleste.com. Rescheduling requests within 24 hours may incur a small realignment fee.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel" id="faq-item-4">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>What is your ethical reading policy?</span>
+            <span class="faq-icon">✦</span>
+          </button>
+          <div class="faq-content">
+            <p>Madame Celeste provides readings that empower your free will. We do not answer medical, legal, or high-stakes financial questions. Tarot readings are a source of spiritual guidance and self-reflection, and should not replace advice from certified professionals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 id="section-testimonials-title">Whispers of Clarity</h2>
+      <div class="carousel-container" id="testimonials-carousel">
+        <button class="carousel-btn prev" aria-label="Previous slide" id="carousel-prev-btn">‹</button>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+            
+            <!-- Slide 1 -->
+            <div class="carousel-slide">
+              <div class="quote-icon">“</div>
+              <p class="testimonial-text">"Madame Celeste's reading was a turning point. She saw the exact blockages in my career and offered guidance that helped me pivot successfully within a month. Truly magical."</p>
+              <div class="testimonial-author">Juliet Vance</div>
+              <div class="testimonial-type">Career Spread</div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <div class="quote-icon">“</div>
+              <p class="testimonial-text">"I came in feeling incredibly lost about my relationship. The Love spread brought absolute clarity and helped me understand the cycles I was repeating. I feel at peace now."</p>
+              <div class="testimonial-author">David K.</div>
+              <div class="testimonial-type">Love & Connection Spread</div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <div class="quote-icon">“</div>
+              <p class="testimonial-text">"The Virtual readings on her site are stunning, but the 1-on-1 cosmic alignment session is a masterclass in spiritual connection. She holds a beautiful, safe space."</p>
+              <div class="testimonial-author">Sophia Thorne</div>
+              <div class="testimonial-type">Cosmic Alignment</div>
+            </div>
+
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="Next slide" id="carousel-next-btn">›</button>
+        <div class="carousel-nav" id="carousel-dots-nav">
+          <!-- Dots dynamically added -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking & Contact Section -->
+  <section id="booking">
+    <div class="container">
+      <h2 id="section-booking-title">Book a Reading</h2>
+      <div class="booking-grid">
+        <div class="booking-info" id="booking-info-panel">
+          <h3>Request an Alignment Session</h3>
+          <p>Ready to plunge into the celestial waters? Request a personal session below. Select your service, date, and share your question. Madame Celeste will align her calendar and respond within 24 hours.</p>
+          
+          <div class="booking-details">
+            <div class="info-item">
+              <div class="info-icon">✉</div>
+              <div class="info-text">
+                <h5>Spiritual Channels</h5>
+                <p>readings@madameceleste.com</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">🧭</div>
+              <div class="info-text">
+                <h5>Astral Temple Location</h5>
+                <p>Available Worldwide (Online Zoom Sessions)<br>Physical Sanctuary in Sedona, Arizona</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">☾</div>
+              <div class="info-text">
+                <h5>Tarot Reading Hours</h5>
+                <p>Tuesday – Saturday: 10:00 AM – 6:00 PM MST<br>Sunday – Monday: Closed for Ritual Cleansing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-panel glass-panel glow-gold" id="booking-form-box">
+          <form class="booking-form" id="booking-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="E.g., Alexander" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="E.g., alex@cosmos.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="service">Select Spread Alignment</label>
+                <select id="service" name="service" required>
+                  <option value="" disabled selected>Choose alignment...</option>
+                  <option value="Cosmic Alignment">Cosmic Alignment ($75)</option>
+                  <option value="Love & Connections">Love & Connections ($90)</option>
+                  <option value="Career & Abundance">Career & Abundance ($80)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="date">Preferred Session Date</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">What question or situation is calling you?</label>
+              <textarea id="message" name="message" placeholder="Provide background context to help focus the energy..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary submit-btn" id="booking-submit-btn">
+              <span>Send Request</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand" id="footer-brand-info">
+          <a href="#hero" class="logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2-6.3-4.8-6.3 4.8 2.3-7.2-6-4.6h7.6L12 2z"/>
+            </svg>
+            Madame <span>Celeste</span>
+          </a>
+          <p>Guiding souls towards alignment, clarity, and empowerment through intuitive Tarot and celestial wisdom.</p>
+          <div class="footer-socials" id="footer-social-links">
+            <a href="#" class="social-link" aria-label="Instagram">IG</a>
+            <a href="#" class="social-link" aria-label="YouTube">YT</a>
+            <a href="#" class="social-link" aria-label="Pinterest">PI</a>
+          </div>
+        </div>
+        <div class="footer-links" id="footer-links-navigation">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#daily-reading">Daily Card</a></li>
+            <li><a href="#virtual-reading">Three-Card Spread</a></li>
+            <li><a href="#services">Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-links" id="footer-links-connect">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#about">About Madame Celeste</a></li>
+            <li><a href="#zodiac-path">Zodiac Birth Card</a></li>
+            <li><a href="#booking">Book Alignment</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Madame Celeste. All celestial rights reserved.</p>
+        <p class="footer-disclaimer">Disclaimer: Tarot card readings are for spiritual exploration and self-reflection purposes only. They are not a substitute for professional legal, medical, or financial counsel.</p>
+        <p>Crafted with love for the mystic journey.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client Portal Login Modal -->
+  <div class="modal-overlay" id="portal-modal">
+    <div class="modal-card glass-panel glow-gold">
+      <button class="modal-close-btn" id="modal-close">&times;</button>
+      
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="login-tab">Login</button>
+        <button class="tab-btn" data-tab="register-tab">Request Access</button>
+      </div>
+
+      <!-- Login Form -->
+      <div class="tab-content active" id="login-tab">
+        <form class="portal-form" id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="portal-email">Email Address</label>
+            <input type="email" id="portal-email" placeholder="alex@cosmos.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="portal-password">Password</label>
+            <input type="password" id="portal-password" placeholder="••••••••" required>
+          </div>
+          <div class="form-actions">
+            <a href="#" class="forgot-pass-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-primary form-submit-btn">
+            <span>Enter Portal</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Register Form -->
+      <div class="tab-content" id="register-tab">
+        <form class="portal-form" id="register-form">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="E.g., Alexander" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" placeholder="alex@cosmos.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-code">Booking/Access Code</label>
+            <input type="text" id="reg-code" placeholder="Sent with your session booking invoice">
+          </div>
+          <button type="submit" class="btn-primary form-submit-btn">
+            <span>Request Portal Access</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/tarot-deck.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
